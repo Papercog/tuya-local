@@ -1,0 +1,208 @@
+name: Ivation IVADDH09WIFI dehumidifier
+entities:
+  - entity: humidifier
+    class: dehumidifier
+    dps:
+      - id: 1
+        name: switch
+        type: boolean
+      - id: 5
+        name: mode
+        type: string
+        mapping:
+          - dps_val: LOW
+            value: Low
+          - dps_val: HIGH
+            value: High
+          - dps_val: SLEEP
+            value: Sleep
+      - id: 6
+        name: current_humidity
+        type: integer
+      - id: 103
+        name: humidity
+        type: string
+        range:
+          min: 35
+          max: 85
+        mapping:
+          - dps_val: CONTINUOUS
+            value: null
+            hidden: true
+          - dps_val: "35"
+            value: 35
+          - dps_val: "40"
+            value: 40
+          - dps_val: "45"
+            value: 45
+          - dps_val: "50"
+            value: 50
+          - dps_val: "55"
+            value: 55
+          - dps_val: "60"
+            value: 60
+          - dps_val: "65"
+            value: 65
+          - dps_val: "70"
+            value: 70
+          - dps_val: "75"
+            value: 75
+          - dps_val: "80"
+            value: 80
+          - dps_val: "85"
+            value: 85
+  - entity: select
+    name: Target humidity
+    icon: "mdi:water-percent"
+    dps:
+      - id: 103
+        name: option
+        type: string
+        mapping:
+          - dps_val: "35"
+            value: "35%"
+          - dps_val: "40"
+            value: "40%"
+          - dps_val: "45"
+            value: "45%"
+          - dps_val: "50"
+            value: "50%"
+          - dps_val: "55"
+            value: "55%"
+          - dps_val: "60"
+            value: "60%"
+          - dps_val: "65"
+            value: "65%"
+          - dps_val: "70"
+            value: "70%"
+          - dps_val: "75"
+            value: "75%"
+          - dps_val: "80"
+            value: "80%"
+          - dps_val: "85"
+            value: "85%"
+          - dps_val: CONTINUOUS
+            value: Continuous
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 7
+        name: sensor
+        type: integer
+        class: measurement
+      - id: 24
+        name: unit
+        type: string
+        mapping:
+          - dps_val: c
+            value: C
+          - dps_val: f
+            value: F
+  - entity: select
+    name: Temperature unit
+    icon: "mdi:temperature-fahrenheit"
+    category: config
+    dps:
+      - id: 24
+        name: option
+        type: string
+        mapping:
+          - dps_val: c
+            value: Celsius
+          - dps_val: f
+            value: Fahrenheit
+  - entity: select
+    name: Swing
+    icon: "mdi:arrow-oscillating"
+    dps:
+      - id: 102
+        name: option
+        type: string
+        mapping:
+          - dps_val: UP
+            value: Up
+          - dps_val: FRONT
+            value: Front
+          - dps_val: WIDE
+            value: Wide
+          - dps_val: HOLD
+            value: Hold
+  - entity: select
+    name: Timer
+    icon: "mdi:timer"
+    dps:
+      - id: 17
+        name: option
+        type: string
+        optional: true
+        mapping:
+          - dps_val: CANCEL
+            value: "Off"
+          - dps_val: 1hr
+            value: 1 hour
+          - dps_val: 2hr
+            value: 2 hours
+          - dps_val: 3hr
+            value: 3 hours
+          - dps_val: 4hr
+            value: 4 hours
+          - dps_val: 5hr
+            value: 5 hours
+          - dps_val: 6hr
+            value: 6 hours
+          - dps_val: 7hr
+            value: 7 hours
+          - dps_val: 8hr
+            value: 8 hours
+          - dps_val: 9hr
+            value: 9 hours
+          - dps_val: 10hr
+            value: 10 hours
+          - dps_val: 11hr
+            value: 11 hours
+          - dps_val: 12hr
+            value: 12 hours
+  - entity: select
+    name: Display brightness
+    icon: "mdi:brightness-6"
+    category: config
+    dps:
+      - id: 104
+        name: option
+        type: string
+        optional: true
+        mapping:
+          - dps_val: H
+            value: High
+          - dps_val: L5
+            value: Level 5
+          - dps_val: L4
+            value: Level 4
+          - dps_val: L3
+            value: Level 3
+          - dps_val: L2
+            value: Level 2
+          - dps_val: L1
+            value: Level 1
+          - dps_val: Lo
+            value: "Off"
+  - entity: binary_sensor
+    name: Tank full
+    class: problem
+    dps:
+      - id: 105
+        name: sensor
+        type: string
+        optional: true
+        mapping:
+          - dps_val: NORMAL
+            value: false
+          - value: true
+  - entity: sensor
+    name: Status code
+    category: diagnostic
+    dps:
+      - id: 19
+        name: sensor
+        type: integer
+        optional: true
